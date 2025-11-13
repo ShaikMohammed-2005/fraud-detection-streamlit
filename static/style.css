@@ -1,0 +1,410 @@
+/* WorldOS Styles - Calm and minimal design */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #2c3e50;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.logo h1 {
+    color: #667eea;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.worldmail {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.user-info {
+    color: #34495e;
+    font-weight: 500;
+}
+
+/* Feed Section */
+.feed-section {
+    margin-bottom: 30px;
+}
+
+.feed-section h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.feed-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.feed-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.feed-card h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.feed-card .count {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.tab {
+    padding: 10px 20px;
+    background: #ecf0f1;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.tab:hover {
+    background: #d5dbdb;
+}
+
+.tab.active {
+    background: #667eea;
+    color: white;
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* Messages */
+.message-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.message-item.read {
+    opacity: 0.6;
+}
+
+.message-sender {
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 5px;
+}
+
+.message-subject {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.message-body {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+/* Tasks */
+.task-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-form input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #ecf0f1;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.task-form button, button {
+    padding: 10px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.task-form button:hover, button:hover {
+    background: #5568d3;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.task-item.completed {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.task-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* Files */
+.file-upload {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.file-upload input {
+    flex: 1;
+}
+
+.file-item {
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Money Form */
+.money-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.money-form input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #ecf0f1;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+#transaction-result {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* AI Chat */
+.ai-chat {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+#ai-messages {
+    min-height: 300px;
+    max-height: 500px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.ai-message {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    max-width: 80%;
+}
+
+.ai-message.user {
+    background: #667eea;
+    color: white;
+    margin-left: auto;
+}
+
+.ai-message.assistant {
+    background: white;
+    border: 2px solid #ecf0f1;
+}
+
+.ai-input {
+    display: flex;
+    gap: 10px;
+}
+
+.ai-input input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #ecf0f1;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* SimpleScript */
+.help-text {
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.script-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.script-controls select {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #ecf0f1;
+    border-radius: 6px;
+    font-size: 1rem;
+    background: white;
+}
+
+#script-editor {
+    width: 100%;
+    min-height: 300px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    border: 2px solid #ecf0f1;
+    border-radius: 8px;
+    resize: vertical;
+    margin-bottom: 20px;
+}
+
+.script-output {
+    margin-bottom: 20px;
+}
+
+.script-output h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+#script-output-text {
+    background: #2c3e50;
+    color: #2ecc71;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 100px;
+    font-family: 'Courier New', monospace;
+    white-space: pre-wrap;
+}
+
+.script-help {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.script-help h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.script-help ul {
+    list-style: none;
+}
+
+.script-help li {
+    padding: 8px 0;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.script-help code {
+    background: #667eea;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .feed-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        flex-wrap: wrap;
+    }
+
+    .task-form, .money-form, .file-upload {
+        flex-direction: column;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

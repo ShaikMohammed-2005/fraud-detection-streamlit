@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldOS - Your Private Life Operating System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>WorldOS</h1>
+                <p class="worldmail" id="worldmail"></p>
+            </div>
+            <div class="user-info">
+                <span id="display-name"></span>
+            </div>
+        </header>
+
+        <!-- Today Feed -->
+        <section class="feed-section">
+            <h2>Today</h2>
+            <div class="feed-cards">
+                <div class="feed-card">
+                    <h3>Messages</h3>
+                    <p class="count" id="message-count">-</p>
+                </div>
+                <div class="feed-card">
+                    <h3>Tasks</h3>
+                    <p class="count" id="task-count">-</p>
+                </div>
+                <div class="feed-card">
+                    <h3>Files</h3>
+                    <p class="count" id="file-count">-</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="inbox">Inbox</button>
+            <button class="tab" data-tab="tasks">Tasks</button>
+            <button class="tab" data-tab="files">Files</button>
+            <button class="tab" data-tab="money">Send Money</button>
+            <button class="tab" data-tab="ai">AI Assistant</button>
+            <button class="tab" data-tab="simplescript">SimpleScript</button>
+        </nav>
+
+        <!-- Tab Content: Inbox -->
+        <section id="inbox" class="tab-content active">
+            <h2>Inbox</h2>
+            <div id="messages-list"></div>
+        </section>
+
+        <!-- Tab Content: Tasks -->
+        <section id="tasks" class="tab-content">
+            <h2>Tasks</h2>
+            <div class="task-form">
+                <input type="text" id="new-task-title" placeholder="Task title">
+                <button onclick="createTask()">Add Task</button>
+            </div>
+            <div id="tasks-list"></div>
+        </section>
+
+        <!-- Tab Content: Files -->
+        <section id="files" class="tab-content">
+            <h2>Files</h2>
+            <div class="file-upload">
+                <input type="file" id="file-input">
+                <button onclick="uploadFile()">Upload</button>
+            </div>
+            <div id="files-list"></div>
+        </section>
+
+        <!-- Tab Content: Send Money -->
+        <section id="money" class="tab-content">
+            <h2>Send Money</h2>
+            <div class="money-form">
+                <input type="text" id="recipient" placeholder="Recipient worldmail">
+                <input type="number" id="amount" placeholder="Amount">
+                <button onclick="sendMoney()">Send</button>
+            </div>
+            <div id="transaction-result"></div>
+        </section>
+
+        <!-- Tab Content: AI Assistant -->
+        <section id="ai" class="tab-content">
+            <h2>AI Assistant</h2>
+            <div class="ai-chat">
+                <div id="ai-messages"></div>
+                <div class="ai-input">
+                    <input type="text" id="ai-query" placeholder="Ask anything...">
+                    <button onclick="askAI()">Send</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Content: SimpleScript -->
+        <section id="simplescript" class="tab-content">
+            <h2>SimpleScript Editor</h2>
+            <p class="help-text">Write automation scripts in SimpleScript. Use the examples below to get started!</p>
+
+            <div class="script-controls">
+                <select id="example-scripts" onchange="loadExample()">
+                    <option value="">Load Example Script</option>
+                    <option value="hello_world">Hello World</option>
+                    <option value="task_automation">Task Automation</option>
+                    <option value="conditional_logic">Conditional Logic</option>
+                </select>
+                <button onclick="runScript()">Run Script</button>
+            </div>
+
+            <textarea id="script-editor" placeholder="# Write your SimpleScript here
+show &quot;Hello World!&quot;"></textarea>
+
+            <div class="script-output">
+                <h3>Output</h3>
+                <pre id="script-output-text"></pre>
+            </div>
+
+            <div class="script-help">
+                <h3>SimpleScript Commands</h3>
+                <ul>
+                    <li><code>show "text"</code> - Display text</li>
+                    <li><code>let name = "value"</code> - Create variable</li>
+                    <li><code>if condition ... end</code> - Conditional</li>
+                    <li><code>repeat N times ... end</code> - Loop</li>
+                    <li><code>task "title"</code> - Create task</li>
+                    <li><code>save key "value"</code> - Save data</li>
+                    <li><code>load key</code> - Load data</li>
+                    <li><code>list_files</code> - List your files</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
