@@ -1,0 +1,21 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install minimal dependencies for script runner
+RUN pip install --no-cache-dir Flask==3.0.0
+
+# Copy only script runtime
+COPY services/simple_script_runtime.py /app/services/
+
+# Run as non-root user with restricted permissions
+RUN useradd -m -u 1001 scriptrunner && chown -R scriptrunner:scriptrunner /app
+USER scriptrunner
+
+# Read-only filesystem (except /tmp)
+VOLUME /tmp
+
+# No network access by default (configured in docker-compose)
+# CPU and memory limits configured in docker-compose
+
+CMD ["python", "-c", "print('Script runner ready')"]

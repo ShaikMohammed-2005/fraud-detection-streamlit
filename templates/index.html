@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldOS - Your Private Life OS</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">WorldOS</h1>
+                <div class="user-info">
+                    <span class="worldmail" id="worldmail">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Today Feed -->
+        <section class="today-feed">
+            <h2>Today</h2>
+            <div class="feed-cards">
+                <div class="feed-card">
+                    <div class="feed-icon">📬</div>
+                    <div class="feed-content">
+                        <div class="feed-count" id="message-count">0</div>
+                        <div class="feed-label">Messages</div>
+                    </div>
+                </div>
+                <div class="feed-card">
+                    <div class="feed-icon">✓</div>
+                    <div class="feed-content">
+                        <div class="feed-count" id="task-count">0</div>
+                        <div class="feed-label">Tasks</div>
+                    </div>
+                </div>
+                <div class="feed-card">
+                    <div class="feed-icon">📁</div>
+                    <div class="feed-content">
+                        <div class="feed-count" id="file-count">0</div>
+                        <div class="feed-label">Files</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Assistant -->
+        <section class="ai-assistant">
+            <h2>AI Assistant</h2>
+            <div class="assistant-box">
+                <input type="text" id="ai-query" placeholder="Ask me anything..." class="ai-input">
+                <button onclick="askAI()" class="btn btn-primary">Ask</button>
+            </div>
+            <div id="ai-response" class="ai-response"></div>
+        </section>
+
+        <!-- Main Content Tabs -->
+        <section class="main-content">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('inbox')">Inbox</button>
+                <button class="tab-btn" onclick="showTab('tasks')">Tasks</button>
+                <button class="tab-btn" onclick="showTab('files')">Files</button>
+                <button class="tab-btn" onclick="showTab('money')">Money</button>
+                <button class="tab-btn" onclick="showTab('scripts')">SimpleScript</button>
+            </div>
+
+            <!-- Inbox Tab -->
+            <div id="inbox-tab" class="tab-content active">
+                <h3>Messages</h3>
+                <div id="messages-list" class="messages-list">
+                    <p class="loading">Loading messages...</p>
+                </div>
+            </div>
+
+            <!-- Tasks Tab -->
+            <div id="tasks-tab" class="tab-content">
+                <h3>Tasks</h3>
+                <div class="task-form">
+                    <input type="text" id="new-task-title" placeholder="Task title" class="input">
+                    <input type="text" id="new-task-desc" placeholder="Description (optional)" class="input">
+                    <button onclick="createTask()" class="btn btn-primary">Add Task</button>
+                </div>
+                <div id="tasks-list" class="tasks-list">
+                    <p class="loading">Loading tasks...</p>
+                </div>
+            </div>
+
+            <!-- Files Tab -->
+            <div id="files-tab" class="tab-content">
+                <h3>Files</h3>
+                <div class="file-upload">
+                    <input type="file" id="file-input" class="file-input">
+                    <button onclick="uploadFile()" class="btn btn-primary">Upload File</button>
+                </div>
+                <div id="files-list" class="files-list">
+                    <p class="loading">Loading files...</p>
+                </div>
+            </div>
+
+            <!-- Money Tab -->
+            <div id="money-tab" class="tab-content">
+                <h3>Send Money</h3>
+                <div class="money-form">
+                    <input type="text" id="recipient" placeholder="Recipient WorldMail" class="input">
+                    <input type="number" id="amount" placeholder="Amount" class="input" step="0.01">
+                    <button onclick="sendMoney()" class="btn btn-primary">Send</button>
+                </div>
+                <div id="money-result" class="money-result"></div>
+            </div>
+
+            <!-- SimpleScript Tab -->
+            <div id="scripts-tab" class="tab-content">
+                <h3>SimpleScript Editor</h3>
+                <p class="script-help">Write automation scripts for your WorldOS. <a href="#" onclick="showScriptHelp(); return false;">View syntax guide</a></p>
+                
+                <div class="script-examples">
+                    <label>Examples:</label>
+                    <select id="example-select" onchange="loadExample()" class="input">
+                        <option value="">-- Select an example --</option>
+                        <option value="hello_world">Hello World</option>
+                        <option value="task_automation">Task Automation</option>
+                        <option value="conditional_logic">Conditional Logic</option>
+                    </select>
+                </div>
+
+                <textarea id="script-editor" class="script-editor" placeholder="# Write your SimpleScript here
+show &quot;Hello World!&quot;
+task &quot;My first task&quot;"></textarea>
+                
+                <div class="script-actions">
+                    <button onclick="runScript()" class="btn btn-primary">Run Script</button>
+                    <button onclick="clearScript()" class="btn btn-secondary">Clear</button>
+                </div>
+
+                <div id="script-output" class="script-output"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>WorldOS Prototype v0.1 - Your Private Life OS</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
