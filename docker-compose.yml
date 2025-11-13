@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - DATABASE_URL=postgresql://worldos:worldos@db:5432/worldos
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    depends_on:
+      - db
+      - redis
+    restart: unless-stopped
+    networks:
+      - worldos-network
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=worldos
+      - POSTGRES_PASSWORD=worldos
+      - POSTGRES_DB=worldos
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - worldos-network
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - worldos-network
+
+  # SimpleScript sandbox runner (isolated)
+  script-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.script-runner
+    environment:
+      - MAX_EXECUTION_TIME=1
+      - MAX_MEMORY=128m
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 128M
+    networks:
+      - worldos-network
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+
+networks:
+  worldos-network:
+    driver: bridge
